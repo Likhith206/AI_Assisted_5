@@ -1,0 +1,41 @@
+.month-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.month-picker-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.month-picker-select svg {
+  position: absolute;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.month-picker-select select {
+  height: 34px;
+  min-width: 150px;
+  padding: 0 10px 0 30px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.month-picker-select select:hover {
+  background: var(--surface-muted);
+}

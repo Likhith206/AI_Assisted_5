@@ -1,0 +1,80 @@
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.expense-form .modal-actions {
+  margin-top: 6px;
+}
+
+.input-amount {
+  height: 48px;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-form-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.expense-form-fieldset legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.category-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.category-picker.invalid {
+  outline: 1px dashed var(--danger);
+  outline-offset: 4px;
+}
+
+.category-option {
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.category-option .category-tag {
+  padding: 6px 12px 6px 10px;
+  font-size: 13px;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.category-option:hover .category-tag {
+  border-color: var(--tag-color);
+}
+
+.category-option.selected .category-tag {
+  background: color-mix(in srgb, var(--tag-color) 14%, white);
+  border-color: var(--tag-color);
+  color: color-mix(in srgb, var(--tag-color) 55%, #0f172a);
+  box-shadow: 0 0 0 1px var(--tag-color);
+}
+
+.category-option:has(input:focus-visible) .category-tag {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.category-option:active {
+  transform: scale(0.97);
+}
+
+.expense-form-empty p {
+  color: var(--text-secondary);
+}

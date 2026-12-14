@@ -1,0 +1,107 @@
+.expense-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-row {
+  display: grid;
+  grid-template-columns: 130px 170px minmax(0, 1fr) 130px 44px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.expense-row:not(.expense-head):hover {
+  background: var(--surface-muted);
+}
+
+.expense-head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 0;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.expense-date {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-category {
+  min-width: 0;
+}
+
+.expense-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-note.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.expense-amount {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Mobile: each row becomes a two-line card */
+@media (max-width: 720px) {
+  .expense-head {
+    display: none;
+  }
+
+  .expense-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'note amount actions'
+      'meta meta actions';
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .expense-row:first-of-type + .expense-row {
+    border-top: 0;
+  }
+
+  .expense-note {
+    grid-area: note;
+    font-weight: 500;
+  }
+
+  .expense-amount {
+    grid-area: amount;
+  }
+
+  .expense-actions {
+    grid-area: actions;
+  }
+
+  .expense-category {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+  }
+
+  .expense-date {
+    grid-area: meta;
+    justify-self: end;
+    font-size: 13px;
+  }
+}
